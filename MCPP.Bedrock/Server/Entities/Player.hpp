@@ -4,6 +4,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string_view>
 
 #include "MCPP.API/Bridge/Handle.hpp"
@@ -17,6 +18,9 @@ namespace MCPP::Bedrock::Server::Entities
         explicit Player(std::uintptr_t address);
 
         static Hooks::ServerFunction GetIDFunction();
+        static Hooks::ServerFunction GetFindFunction();
+
+        static std::optional<Player> Find(std::uintptr_t reference);
 
         API::Bridge::Handle GetID() const;
         std::string_view GetName() const;
