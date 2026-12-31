@@ -1,0 +1,7 @@
+if(MSVC)
+    string(REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+    add_compile_options(-std:c++latest -W4 -WX -utf-8 -GR-)
+    add_compile_definitions(_HAS_EXCEPTIONS=0)
+else()
+    add_compile_options(-std=c++26 -Wall -Wextra -Wpedantic -Werror -fno-exceptions -fno-rtti)
+endif()
