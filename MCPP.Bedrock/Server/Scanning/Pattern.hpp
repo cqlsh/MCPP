@@ -8,6 +8,7 @@
 #include <charconv>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <ranges>
 #include <span>
 #include <string_view>
@@ -53,6 +54,11 @@ namespace MCPP::Bedrock::Server::Scanning
         constexpr std::size_t GetSize() const
         {
             return m_size;
+        }
+
+        constexpr std::optional<std::uint8_t> GetByte(std::size_t index) const
+        {
+            return m_masks[index] == 0 ? std::nullopt : std::optional{m_values[index]};
         }
 
         constexpr bool Matches(std::span<const std::uint8_t> code) const
