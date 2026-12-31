@@ -30,6 +30,10 @@ namespace MCPP::Bedrock::Server::Versions
         "41 57 41 56 41 54 53 48 81 EC 18 01 00 00 49 89 D7 49 89 FE 48 8B 06 48 89 F7 48 89 D6 FF 50 10", 6
     };
 
+    const Hooks::HookTarget ServerLayout::PlayerAfterEventFunction{
+        "41 57 41 56 53 48 81 EC F0 01 00 00 49 89 D6 48 89 FB 48 8B 06 48 89 F7 48 89 D6 FF 50 10", 5
+    };
+
     const Scanning::Pattern ServerLayout::PlayerIDFunction{
         "53 48 8B 4F ?? 8B 47 ?? 8B 51 ?? 48 8B 71 ?? 29 F2 C1 EA 03 FF CA 81 E2 AF 57 F9 18"
     };
@@ -41,5 +45,10 @@ namespace MCPP::Bedrock::Server::Versions
     const std::size_t ServerLayout::PlayerNameOffset = 0xB40;
     const std::size_t ServerLayout::PlayerEventKindOffset = 0x98;
     const std::size_t ServerLayout::ChatSenderOffset = 0x38;
+    const std::size_t ServerLayout::PlayerAfterEventKindOffset = 0x178;
+    const std::size_t ServerLayout::BrokenBlockLocationOffset = 0x18;
+    const std::size_t ServerLayout::BrokenBlockOffset = 0x28;
+    const std::size_t ServerLayout::BlockTypeOffset = 0x68;
+    const std::size_t ServerLayout::BlockTypeIDOffset = 0xD8;
     const std::size_t ServerLayout::RegistryEntitiesOffset = 0x28;
 }
