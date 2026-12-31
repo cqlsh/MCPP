@@ -14,7 +14,8 @@ namespace MCPP::Bedrock::Server::Hooks
     {
         template <typename TFunction>
         Hook(const HookTarget& hookTarget, TFunction* newFunction, TFunction** oldFunction)
-            : target(hookTarget), replacement(std::bit_cast<std::uintptr_t>(newFunction)), original(oldFunction)
+            : target(hookTarget), replacement(std::bit_cast<std::uintptr_t>(newFunction)),
+              original(static_cast<void*>(oldFunction))
         {
         }
 

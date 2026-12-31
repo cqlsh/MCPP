@@ -1,0 +1,20 @@
+// Copyright (c) cqlsh and bocktnicht-cmd
+// Licensed under the MC++ License. See LICENSE in the repository root.
+
+#pragma once
+
+#include <cstddef>
+
+#include "MCPP.Bedrock/Server/Hooks/HookTarget.hpp"
+#include "MCPP.Bedrock/Server/Scanning/Pattern.hpp"
+
+namespace MCPP::Bedrock::Server::Versions
+{
+    class ServerLayout
+    {
+    public:
+        static const Hooks::HookTarget PlayerJoinFunction;
+        static const Scanning::Pattern PlayerIDFunction;
+        static const std::size_t PlayerNameOffset;
+    };
+}

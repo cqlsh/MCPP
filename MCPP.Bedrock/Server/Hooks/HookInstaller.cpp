@@ -16,6 +16,8 @@
 #include "MCPP.Bedrock/Server/Hooks/CodeMemory.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Hooks/HookTarget.hpp"
+#include "MCPP.Bedrock/Server/Hooks/ServerFunction.hpp"
+#include "MCPP.Bedrock/Server/Scanning/Pattern.hpp"
 #include "MCPP.Bedrock/Server/Scanning/Scanner.hpp"
 #include "MCPP.Bedrock/Server/Scanning/ServerCode.hpp"
 
@@ -44,14 +46,36 @@ namespace MCPP::Bedrock::Server::Hooks
         }
     }
 
-    bool HookInstaller::Install(std::span<const Hook> hooks)
+    bool HookInstaller::Install(std::span<const Hook> hooks, std::span<const ServerFunction> functions)
     {
-        const auto getPattern = [](const Hook& hook) { return hook.target.GetPattern(); };
-        const auto patterns = hooks | std::views::transform(getPattern) | std::ranges::to<std::vector>();
+        std::vector<Scanning::Pattern> patterns;
+        patterns.reserve(hooks.size() + functions.size());
+
+        for (const Hook& hook : hooks)
+        {
+            patterns.push_back(hook.target.GetPattern());
+        }
+
+        for (const ServerFunction& function : functions)
+        {
+            patterns.push_back(function.pattern);
+        }
+
         const std::span<const std::uint8_t> code = Scanning::ServerCode::Get();
         const std::vector<std::optional<std::size_t>> offsets = Scanning::Scanner::Find(code, patterns);
 
-        std::vector<std::uintptr_t> functions;
+        for (const auto& [function, offset] : std::views::zip(functions, offsets | std::views::drop(hooks.size())))
+        {
+            if (!offset.has_value())
+            {
+                return false;
+            }
+
+            const auto address = std::bit_cast<std::uintptr_t>(&code[*offset]);
+            std::memcpy(function.pointer, &address, sizeof(address));
+        }
+
+        std::vector<std::uintptr_t> hookedFunctions;
         std::vector<std::uint8_t> jumps;
 
         for (const auto& [hook, offset] : std::views::zip(hooks, offsets))
@@ -66,7 +90,7 @@ namespace MCPP::Bedrock::Server::Hooks
             const FarJump toReplacement = CreateFarJump(hook.replacement);
             const FarJump toFunction = CreateFarJump(function + prologue.size());
 
-            functions.push_back(function);
+            hookedFunctions.push_back(function);
             jumps.insert(jumps.end(), toReplacement.begin(), toReplacement.end());
             jumps.insert(jumps.end(), prologue.begin(), prologue.end());
             jumps.insert(jumps.end(), toFunction.begin(), toFunction.end());
@@ -79,7 +103,7 @@ namespace MCPP::Bedrock::Server::Hooks
             return false;
         }
 
-        for (const auto& [hook, function] : std::views::zip(hooks, functions))
+        for (const auto& [hook, function] : std::views::zip(hooks, hookedFunctions))
         {
             const std::uintptr_t original = address + sizeof(FarJump);
             std::memcpy(hook.original, &original, sizeof(original));

@@ -3,9 +3,13 @@
 
 #include "MCPP.Bedrock/Bootstrap/Startup.hpp"
 
+#include <array>
 #include <cstdio>
 #include <tuple>
 
+#include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
+#include "MCPP.Bedrock/Server/Entities/Player.hpp"
+#include "MCPP.Bedrock/Server/Hooks/HookInstaller.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerVersion.hpp"
 
 namespace MCPP::Bedrock::Bootstrap
@@ -14,13 +18,20 @@ namespace MCPP::Bedrock::Bootstrap
     {
         using Server::Versions::ServerVersion;
 
-        if (ServerVersion::IsSupported())
+        const std::array hooks{Events::Players::PlayerJoinAfterEvent::GetHook()};
+        const std::array functions{Server::Entities::Player::GetIDFunction()};
+
+        if (!ServerVersion::IsSupported())
         {
-            std::ignore = std::fputs("MC++ is loaded.\n", stdout);
+            std::ignore = std::printf("MC++ is off, it only supports server version %s.\n", ServerVersion::Supported);
+        }
+        else if (!Server::Hooks::HookInstaller::Install(hooks, functions))
+        {
+            std::ignore = std::fputs("MC++ is off, it could not connect to the server.\n", stdout);
         }
         else
         {
-            std::ignore = std::printf("MC++ is off, it only supports server version %s.\n", ServerVersion::Supported);
+            std::ignore = std::fputs("MC++ is loaded.\n", stdout);
         }
 
         std::ignore = std::fflush(stdout);
