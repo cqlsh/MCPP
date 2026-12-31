@@ -10,6 +10,7 @@
 #include "MCPP.API/Bridge/Hidden.hpp"
 #include "MCPP.API/Bridge/Plugins/PluginEntry.hpp"
 #include "MCPP.API/Bridge/ServerCalls.hpp"
+#include "MCPP.API/Bridge/Text.hpp"
 
 namespace MCPP::API::Bridge::Plugins
 {
@@ -28,14 +29,19 @@ namespace MCPP::API::Bridge::Plugins
 
         static void Disable()
         {
+            if (!m_plugin.has_value())
+            {
+                return;
+            }
+
             m_plugin->OnDisable();
             m_plugin.reset();
         }
 
         static constexpr PluginEntry Entry
         {
-            .name = {.data = TPlugin::Description.name.data(), .size = TPlugin::Description.name.size()},
-            .version = {.data = TPlugin::Description.version.data(), .size = TPlugin::Description.version.size()},
+            .name = Text{.data = TPlugin::Description.name.data(), .size = TPlugin::Description.name.size()},
+            .version = Text{.data = TPlugin::Description.version.data(), .size = TPlugin::Description.version.size()},
             .calls = {.enable = &Enable, .disable = &Disable}
         };
 
