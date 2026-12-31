@@ -10,3 +10,7 @@ set_target_properties(MCPP.Bedrock PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Bedrock"
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Bedrock"
 )
+
+if(MSVC)
+    target_compile_options(MCPP.Bedrock PRIVATE -wd5030)
+endif()
