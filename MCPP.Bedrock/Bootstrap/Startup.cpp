@@ -8,6 +8,7 @@
 #include <tuple>
 
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
+#include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/HookInstaller.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerVersion.hpp"
@@ -18,7 +19,9 @@ namespace MCPP::Bedrock::Bootstrap
     {
         using Server::Versions::ServerVersion;
 
-        const std::array hooks{Events::Players::PlayerJoinAfterEvent::GetHook()};
+        const std::array hooks{
+            Events::Players::PlayerJoinAfterEvent::GetHook(), Events::Players::PlayerLeaveAfterEvent::GetHook()
+        };
         const std::array functions{Server::Entities::Player::GetIDFunction()};
 
         if (!ServerVersion::IsSupported())

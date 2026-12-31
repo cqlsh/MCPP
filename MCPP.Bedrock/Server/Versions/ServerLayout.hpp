@@ -14,6 +14,7 @@ namespace MCPP::Bedrock::Server::Versions
     {
     public:
         static const Hooks::HookTarget PlayerJoinFunction;
+        static const Hooks::HookTarget PlayerLeaveFunction;
         static const Scanning::Pattern PlayerIDFunction;
         static const std::size_t PlayerNameOffset;
     };
