@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.31)
 
 project(MCPP LANGUAGES CXX)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Binaries")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Binaries")
+
 include(CMake/CompilerOptions.cmake)
 include(CMake/AddModule.cmake)
 
