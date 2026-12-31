@@ -15,6 +15,11 @@ namespace MCPP::Bedrock::Server::Versions
         "48 C7 45 08 FE FF FF FF 48 89 D7 48 89 CE 48 8B 99 08 05 00 00", 5
     };
 
+    const Hooks::HookTarget ServerLayout::ShutdownFunction{
+        "55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC F8 00 00 00 48 8D AC 24 80 00 00 00 "
+        "48 C7 45 70 FE FF FF FF 48 89 CE 48 8B 89 E8 05 00 00", 5
+    };
+
     const Hooks::HookTarget ServerLayout::PlayerJoinFunction{
         "55 41 57 41 56 41 55 41 54 56 57 53 B8 08 1C 00 00 E8 ?? ?? ?? ?? 48 29 C4 48 8D AC 24", 5
     };

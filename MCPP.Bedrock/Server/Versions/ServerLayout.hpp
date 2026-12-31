@@ -14,6 +14,7 @@ namespace MCPP::Bedrock::Server::Versions
     {
     public:
         static const Hooks::HookTarget WorldLoadFunction;
+        static const Hooks::HookTarget ShutdownFunction;
         static const Hooks::HookTarget PlayerJoinFunction;
         static const Hooks::HookTarget PlayerLeaveFunction;
         static const Hooks::HookTarget PlayerEventFunction;
