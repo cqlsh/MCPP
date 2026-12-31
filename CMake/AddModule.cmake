@@ -1,7 +1,22 @@
 function(mcpp_add_module)
     cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME name)
-    file(GLOB_RECURSE headers CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.hpp")
-    file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+    file(GLOB_RECURSE headers CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" *.hpp)
+    file(GLOB_RECURSE sources CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" *.cpp)
+    file(GLOB_RECURSE nested CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" */CMakeLists.txt)
+
+    if(WIN32)
+        set(skipped "(^|/)Platform/Linux/")
+    else()
+        set(skipped "(^|/)Platform/Windows/")
+    endif()
+
+    foreach(listfile IN LISTS nested)
+        cmake_path(GET listfile PARENT_PATH directory)
+        string(APPEND skipped "|^${directory}/")
+    endforeach()
+
+    list(FILTER headers EXCLUDE REGEX "${skipped}")
+    list(FILTER sources EXCLUDE REGEX "${skipped}")
 
     if(sources)
         add_library(${name} STATIC ${sources})
