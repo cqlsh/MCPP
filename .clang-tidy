@@ -46,5 +46,7 @@ CheckOptions:
   readability-identifier-naming.PublicMemberCase: camelBack
   readability-identifier-naming.PrivateMemberCase: camelBack
   readability-identifier-naming.PrivateMemberPrefix: m_
+  readability-identifier-naming.ClassMemberCase: camelBack
+  readability-identifier-naming.ClassMemberIgnoredRegexp: '^m_[a-z][a-zA-Z0-9]*$'
   readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
   readability-identifier-naming.MacroDefinitionPrefix: MCPP_
