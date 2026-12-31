@@ -22,6 +22,7 @@ WarningsAsErrors: '*'
 HeaderFilterRegex: 'MCPP\.'
 CheckOptions:
   misc-const-correctness.WarnPointersAsValues: true
+  misc-include-cleaner.IgnoreHeaders: 'Windows Kits.*'
   misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
   readability-identifier-length.MinimumLoopCounterNameLength: 3
   readability-identifier-length.IgnoredVariableNames: '^[xyzw]$'
