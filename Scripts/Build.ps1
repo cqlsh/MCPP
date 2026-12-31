@@ -16,6 +16,7 @@ if ($IsWindows)
 
     & "$visualStudio\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation | Out-Null
     $env:PATH = "$visualStudio\VC\Tools\Llvm\x64\bin;$env:PATH"
+    $env:CXX = 'cl'
 }
 
 Push-Location (Split-Path $PSScriptRoot)
