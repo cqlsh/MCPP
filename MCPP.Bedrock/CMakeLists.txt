@@ -13,4 +13,7 @@ set_target_properties(MCPP.Bedrock PROPERTIES
 
 if(MSVC)
     target_compile_options(MCPP.Bedrock PRIVATE -wd5030)
+elseif(LINUX)
+    set(exports "${CMAKE_CURRENT_SOURCE_DIR}/Bootstrap/Platform/Linux/Exports.map")
+    target_link_options(MCPP.Bedrock PRIVATE "LINKER:--version-script=${exports}")
 endif()
