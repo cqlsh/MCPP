@@ -18,8 +18,7 @@ namespace MCPP::Bedrock::Server::Scanning
     {
         [[gnu::target("avx2")]] __m256i FindByte(const std::uint8_t* code, std::uint8_t value)
         {
-            __m256i block;
-            std::memcpy(&block, code, sizeof(block));
+            const __m256i block = _mm256_loadu_si256(std::bit_cast<const __m256i*>(code));
 
             return _mm256_cmpeq_epi8(block, _mm256_set1_epi8(std::bit_cast<char>(value)));
         }
