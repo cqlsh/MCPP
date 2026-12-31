@@ -1,0 +1,21 @@
+function(mcpp_add_module)
+    cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME name)
+    file(GLOB_RECURSE headers CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.hpp")
+    file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+
+    if(sources)
+        add_library(${name} STATIC ${sources})
+        set(scope PUBLIC)
+    else()
+        add_library(${name} INTERFACE)
+        set(scope INTERFACE)
+    endif()
+
+    target_sources(${name} ${scope} FILE_SET HEADERS BASE_DIRS "${CMAKE_SOURCE_DIR}" FILES ${headers})
+
+    if(headers)
+        set_target_properties(${name} PROPERTIES VERIFY_INTERFACE_HEADER_SETS ON)
+        add_custom_target(${name}.Headers ALL)
+        add_dependencies(${name}.Headers ${name}_verify_interface_header_sets)
+    endif()
+endfunction()
