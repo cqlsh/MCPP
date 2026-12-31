@@ -10,6 +10,10 @@
 
 namespace MCPP::Bedrock::Server::Versions
 {
+    const Hooks::HookTarget ServerLayout::WorldLoadFunction{
+        "41 57 41 56 41 54 53 48 83 EC 68 49 89 F6 48 89 FB 4C 8B BF 58 04 00 00", 6
+    };
+
     const Hooks::HookTarget ServerLayout::PlayerJoinFunction{
         "55 41 57 41 56 41 55 41 54 53 48 81 EC ?? ?? ?? ?? 48 89 54 24 ?? 48 89 7C 24 ?? 48 8B 4E ?? 48 89 74 24", 5
     };

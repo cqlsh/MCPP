@@ -10,6 +10,7 @@
 #include "MCPP.Bedrock/Events/Players/ChatSendAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
+#include "MCPP.Bedrock/Events/Worlds/WorldLoadAfterEvent.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/HookInstaller.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerVersion.hpp"
@@ -21,8 +22,8 @@ namespace MCPP::Bedrock::Bootstrap
         using Server::Versions::ServerVersion;
 
         const std::array hooks{
-            Events::Players::PlayerJoinAfterEvent::GetHook(), Events::Players::PlayerLeaveAfterEvent::GetHook(),
-            Events::Players::ChatSendAfterEvent::GetHook()
+            Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Players::PlayerJoinAfterEvent::GetHook(),
+            Events::Players::PlayerLeaveAfterEvent::GetHook(), Events::Players::ChatSendAfterEvent::GetHook()
         };
         const std::array functions{
             Server::Entities::Player::GetIDFunction(), Server::Entities::Player::GetFindFunction()

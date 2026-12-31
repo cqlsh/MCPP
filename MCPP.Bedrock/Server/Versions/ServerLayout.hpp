@@ -13,6 +13,7 @@ namespace MCPP::Bedrock::Server::Versions
     class ServerLayout
     {
     public:
+        static const Hooks::HookTarget WorldLoadFunction;
         static const Hooks::HookTarget PlayerJoinFunction;
         static const Hooks::HookTarget PlayerLeaveFunction;
         static const Hooks::HookTarget PlayerEventFunction;
