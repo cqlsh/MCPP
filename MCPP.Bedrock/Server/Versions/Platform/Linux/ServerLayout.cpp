@@ -34,6 +34,10 @@ namespace MCPP::Bedrock::Server::Versions
         "41 57 41 56 53 48 81 EC F0 01 00 00 49 89 D6 48 89 FB 48 8B 06 48 89 F7 48 89 D6 FF 50 10", 5
     };
 
+    const Hooks::HookTarget ServerLayout::PlayerPlaceBlockFunction{
+        "41 57 41 56 41 55 41 54 53 48 81 EC ?? ?? ?? ?? 49 89 CF 49 89 D4 48 89 F3 48 8B BE", 6
+    };
+
     const Scanning::Pattern ServerLayout::PlayerIDFunction{
         "53 48 8B 4F ?? 8B 47 ?? 8B 51 ?? 48 8B 71 ?? 29 F2 C1 EA 03 FF CA 81 E2 AF 57 F9 18"
     };

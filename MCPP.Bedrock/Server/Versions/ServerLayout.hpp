@@ -19,6 +19,7 @@ namespace MCPP::Bedrock::Server::Versions
         static const Hooks::HookTarget PlayerLeaveFunction;
         static const Hooks::HookTarget PlayerEventFunction;
         static const Hooks::HookTarget PlayerAfterEventFunction;
+        static const Hooks::HookTarget PlayerPlaceBlockFunction;
         static const Scanning::Pattern PlayerIDFunction;
         static const Scanning::Pattern FindPlayerFunction;
         static const std::size_t PlayerNameOffset;
