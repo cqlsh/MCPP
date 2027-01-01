@@ -16,6 +16,7 @@
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Worlds/ShutdownEvent.hpp"
+#include "MCPP.Bedrock/Events/Worlds/TickEvent.hpp"
 #include "MCPP.Bedrock/Events/Worlds/WorldLoadAfterEvent.hpp"
 #include "MCPP.Bedrock/Server/Entities/Entity.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
@@ -33,14 +34,16 @@ namespace MCPP::Bedrock::Bootstrap
         API::Bridge::Connection::server = {.logger = Bridge::Logging::ConsoleLogger::GetCalls()};
 
         const std::array hooks{
-            Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Worlds::ShutdownEvent::GetHook(),
-            Events::Players::PlayerJoinAfterEvent::GetHook(), Events::Players::PlayerLeaveAfterEvent::GetHook(),
-            Events::Players::ChatSendAfterEvent::GetHook(), Events::Players::PlayerAfterEvents::GetHook(),
-            Events::Blocks::PlayerPlaceBlockAfterEvent::GetHook(), Events::Entities::EntityDieAfterEvent::GetHook()
+            Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Worlds::TickEvent::GetHook(),
+            Events::Worlds::ShutdownEvent::GetHook(), Events::Players::PlayerJoinAfterEvent::GetHook(),
+            Events::Players::PlayerLeaveAfterEvent::GetHook(), Events::Players::ChatSendAfterEvent::GetHook(),
+            Events::Players::PlayerAfterEvents::GetHook(), Events::Blocks::PlayerPlaceBlockAfterEvent::GetHook(),
+            Events::Entities::EntityDieAfterEvent::GetHook()
         };
         const std::array functions{
-            Server::Entities::Entity::GetIDFunction(), Server::Entities::Entity::GetNameTagFunction(),
-            Server::Entities::Player::GetFindFunction(), Server::Worlds::World::GetFindEntityFunction()
+            Events::Worlds::TickEvent::GetStopFunction(), Server::Entities::Entity::GetIDFunction(),
+            Server::Entities::Entity::GetNameTagFunction(), Server::Entities::Player::GetFindFunction(),
+            Server::Worlds::World::GetFindEntityFunction()
         };
 
         if (!ServerVersion::IsSupported())

@@ -14,6 +14,10 @@ namespace MCPP::Bedrock::Server::Versions
         "41 57 41 56 41 54 53 48 83 EC 68 49 89 F6 48 89 FB 4C 8B BF 58 04 00 00", 6
     };
 
+    const Hooks::HookTarget ServerLayout::TickFunction{
+        "55 41 57 41 56 53 48 83 EC 58 49 89 FE 0F B6 05 ?? ?? ?? ?? 84 C0 0F 84", 5
+    };
+
     const Hooks::HookTarget ServerLayout::ShutdownFunction{
         "55 41 57 41 56 41 55 41 54 53 48 81 EC C8 00 00 00 48 89 FB 48 8B BF A8 05 00 00", 5
     };
@@ -40,6 +44,10 @@ namespace MCPP::Bedrock::Server::Versions
 
     const Hooks::HookTarget ServerLayout::EntityAfterEventFunction{
         "55 41 57 41 56 41 55 41 54 53 48 81 EC ?? ?? ?? ?? 48 83 7F 68 00", 5
+    };
+
+    const Scanning::Pattern ServerLayout::StopFunction{
+        "48 8B 3D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC 41 56 53 50 48 8D 05"
     };
 
     const Scanning::Pattern ServerLayout::EntityIDFunction{

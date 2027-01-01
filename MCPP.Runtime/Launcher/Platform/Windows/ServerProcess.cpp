@@ -65,6 +65,11 @@ namespace MCPP::Runtime::Launcher
 
             return isLoaded;
         }
+
+        BOOL WINAPI LeaveToServer(DWORD /*signal*/)
+        {
+            return TRUE;
+        }
     }
 
     std::expected<int, std::string> ServerProcess::Run()
@@ -102,7 +107,7 @@ namespace MCPP::Runtime::Launcher
             return std::unexpected("MCPP.Bedrock.dll could not be loaded");
         }
 
-        SetConsoleCtrlHandler(nullptr, TRUE);
+        SetConsoleCtrlHandler(&LeaveToServer, TRUE);
 
         DWORD exitCode = 0;
         const bool hasEnded = ResumeThread(thread.get()) == 1 &&

@@ -7,6 +7,7 @@
 
 #include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Plugins/PluginManager.hpp"
+#include "MCPP.Bedrock/Server/Console/StopSignal.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
 
@@ -21,6 +22,7 @@ namespace MCPP::Bedrock::Events::Worlds
             const std::uintptr_t result = original(scripts, server);
 
             API::Logging::Logger::Info("The world is loaded.");
+            Server::Console::StopSignal::Catch();
             Plugins::PluginManager::EnableAll();
 
             return result;

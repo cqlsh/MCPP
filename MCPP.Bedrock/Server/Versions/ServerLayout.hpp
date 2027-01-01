@@ -14,6 +14,7 @@ namespace MCPP::Bedrock::Server::Versions
     {
     public:
         static const Hooks::HookTarget WorldLoadFunction;
+        static const Hooks::HookTarget TickFunction;
         static const Hooks::HookTarget ShutdownFunction;
         static const Hooks::HookTarget PlayerJoinFunction;
         static const Hooks::HookTarget PlayerLeaveFunction;
@@ -21,6 +22,7 @@ namespace MCPP::Bedrock::Server::Versions
         static const Hooks::HookTarget PlayerAfterEventFunction;
         static const Hooks::HookTarget PlayerPlaceBlockFunction;
         static const Hooks::HookTarget EntityAfterEventFunction;
+        static const Scanning::Pattern StopFunction;
         static const Scanning::Pattern EntityIDFunction;
         static const Scanning::Pattern EntityNameTagFunction;
         static const Scanning::Pattern FindPlayerFunction;
