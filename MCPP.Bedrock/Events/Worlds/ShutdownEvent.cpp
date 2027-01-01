@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "MCPP.API/Logging/Logger.hpp"
+#include "MCPP.Bedrock/Plugins/PluginManager.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
 
@@ -18,6 +19,7 @@ namespace MCPP::Bedrock::Events::Worlds
         std::uintptr_t OnShutdown(std::uintptr_t world)
         {
             API::Logging::Logger::Info("The world is shutting down.");
+            Plugins::PluginManager::DisableAll();
 
             return original(world);
         }

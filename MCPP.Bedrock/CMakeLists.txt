@@ -5,6 +5,7 @@ file(GLOB sources CONFIGURE_DEPENDS
 
 add_library(MCPP.Bedrock SHARED ${sources})
 target_include_directories(MCPP.Bedrock PRIVATE "${CMAKE_SOURCE_DIR}")
+target_link_libraries(MCPP.Bedrock PRIVATE MCPP.Runtime)
 set_target_properties(MCPP.Bedrock PROPERTIES
     CXX_VISIBILITY_PRESET hidden
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Bedrock"

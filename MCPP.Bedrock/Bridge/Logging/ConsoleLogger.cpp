@@ -16,6 +16,7 @@
 #include "MCPP.API/Bridge/Text.hpp"
 #include "MCPP.API/Logging/Level.hpp"
 #include "MCPP.Bedrock/Bridge/Logging/LocalTime.hpp"
+#include "MCPP.Bedrock/Plugins/PluginManager.hpp"
 
 namespace MCPP::Bedrock::Bridge::Logging
 {
@@ -55,13 +56,16 @@ namespace MCPP::Bedrock::Bridge::Logging
             return printable;
         }
 
-        void Log(API::Bridge::Handle /*plugin*/, API::Logging::Level level, API::Bridge::Text message)
+        void Log(API::Bridge::Handle plugin, API::Logging::Level level, API::Bridge::Text message)
         {
             const LocalTime time = LocalTime::GetCurrent();
+            const std::string text = std::format(
+                "[{}] {}", Plugins::PluginManager::GetName(plugin), std::string_view{message.data, message.size}
+            );
             const std::string line = std::format(
-                "[{:04}-{:02}-{:02} {:02}:{:02}:{:02}:{:03} {}] [MC++] {}\n", time.year, time.month, time.day,
+                "[{:04}-{:02}-{:02} {:02}:{:02}:{:02}:{:03} {}] {}\n", time.year, time.month, time.day,
                 time.hour, time.minute, time.second, time.millisecond, GetLabel(level),
-                MakePrintable({message.data, message.size})
+                MakePrintable(text)
             );
 
             std::ignore = std::fwrite(line.data(), 1, line.size(), stdout);
