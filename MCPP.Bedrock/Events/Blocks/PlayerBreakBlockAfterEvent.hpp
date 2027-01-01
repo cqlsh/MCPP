@@ -3,13 +3,13 @@
 
 #pragma once
 
-#include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
+#include <cstdint>
 
 namespace MCPP::Bedrock::Events::Blocks
 {
     class PlayerBreakBlockAfterEvent
     {
     public:
-        static Server::Hooks::Hook GetHook();
+        static void Report(std::uintptr_t message);
     };
 }

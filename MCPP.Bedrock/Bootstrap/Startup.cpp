@@ -9,9 +9,9 @@
 #include "MCPP.API/Bridge/Connection.hpp"
 #include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Bridge/Logging/ConsoleLogger.hpp"
-#include "MCPP.Bedrock/Events/Blocks/PlayerBreakBlockAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Blocks/PlayerPlaceBlockAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/ChatSendAfterEvent.hpp"
+#include "MCPP.Bedrock/Events/Players/PlayerAfterEvents.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Worlds/ShutdownEvent.hpp"
@@ -32,7 +32,7 @@ namespace MCPP::Bedrock::Bootstrap
         const std::array hooks{
             Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Worlds::ShutdownEvent::GetHook(),
             Events::Players::PlayerJoinAfterEvent::GetHook(), Events::Players::PlayerLeaveAfterEvent::GetHook(),
-            Events::Players::ChatSendAfterEvent::GetHook(), Events::Blocks::PlayerBreakBlockAfterEvent::GetHook(),
+            Events::Players::ChatSendAfterEvent::GetHook(), Events::Players::PlayerAfterEvents::GetHook(),
             Events::Blocks::PlayerPlaceBlockAfterEvent::GetHook()
         };
         const std::array functions{
