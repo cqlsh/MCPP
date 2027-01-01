@@ -10,7 +10,6 @@
 #include <optional>
 #include <string_view>
 
-#include "MCPP.API/Bridge/Handle.hpp"
 #include "MCPP.Bedrock/Server/Hooks/ServerFunction.hpp"
 #include "MCPP.Bedrock/Server/Strings/ServerString.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
@@ -29,17 +28,7 @@ namespace MCPP::Bedrock::Server::Entities
             std::uint32_t entity = 0;
         };
 
-        const std::uint64_t* (*findID)(std::uintptr_t player) = nullptr;
         std::uintptr_t (*findPlayer)(const EntityContext* context, bool includesRemoved) = nullptr;
-    }
-
-    Player::Player(std::uintptr_t address) : m_address(address)
-    {
-    }
-
-    Hooks::ServerFunction Player::GetIDFunction()
-    {
-        return {Versions::ServerLayout::PlayerIDFunction, &findID};
     }
 
     Hooks::ServerFunction Player::GetFindFunction()
@@ -70,27 +59,33 @@ namespace MCPP::Bedrock::Server::Entities
         return {x, y - EyeHeight, z};
     }
 
-    API::Bridge::Handle Player::GetID() const
-    {
-        return {*findID(m_address)};
-    }
-
     std::string_view Player::GetName() const
     {
-        return Strings::ServerString::Read(m_address + Versions::ServerLayout::PlayerNameOffset);
+        return Strings::ServerString::Read(GetAddress() + Versions::ServerLayout::PlayerNameOffset);
     }
 
     std::array<float, 3> Player::GetLocation() const
     {
         return ReadLocation(
-            *std::bit_cast<const std::uintptr_t*>(m_address + Versions::ServerLayout::PlayerLocationOffset)
+            *std::bit_cast<const std::uintptr_t*>(GetAddress() + Versions::ServerLayout::PlayerLocationOffset)
         );
+    }
+
+    std::string_view Player::GetDimensionID() const
+    {
+        using Versions::ServerLayout;
+
+        const auto dimension = *std::bit_cast<const std::uintptr_t*>(
+            GetAddress() + ServerLayout::PlayerDimensionOffset
+        );
+
+        return Strings::ServerString::Read(dimension + ServerLayout::DimensionIDOffset);
     }
 
     Worlds::World Player::GetWorld() const
     {
         return Worlds::World{
-            *std::bit_cast<const std::uintptr_t*>(m_address + Versions::ServerLayout::PlayerWorldOffset)
+            *std::bit_cast<const std::uintptr_t*>(GetAddress() + Versions::ServerLayout::PlayerWorldOffset)
         };
     }
 }

@@ -10,15 +10,18 @@
 #include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Bridge/Logging/ConsoleLogger.hpp"
 #include "MCPP.Bedrock/Events/Blocks/PlayerPlaceBlockAfterEvent.hpp"
+#include "MCPP.Bedrock/Events/Entities/EntityDieAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/ChatSendAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerAfterEvents.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Worlds/ShutdownEvent.hpp"
 #include "MCPP.Bedrock/Events/Worlds/WorldLoadAfterEvent.hpp"
+#include "MCPP.Bedrock/Server/Entities/Entity.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/HookInstaller.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerVersion.hpp"
+#include "MCPP.Bedrock/Server/Worlds/World.hpp"
 
 namespace MCPP::Bedrock::Bootstrap
 {
@@ -33,10 +36,11 @@ namespace MCPP::Bedrock::Bootstrap
             Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Worlds::ShutdownEvent::GetHook(),
             Events::Players::PlayerJoinAfterEvent::GetHook(), Events::Players::PlayerLeaveAfterEvent::GetHook(),
             Events::Players::ChatSendAfterEvent::GetHook(), Events::Players::PlayerAfterEvents::GetHook(),
-            Events::Blocks::PlayerPlaceBlockAfterEvent::GetHook()
+            Events::Blocks::PlayerPlaceBlockAfterEvent::GetHook(), Events::Entities::EntityDieAfterEvent::GetHook()
         };
         const std::array functions{
-            Server::Entities::Player::GetIDFunction(), Server::Entities::Player::GetFindFunction()
+            Server::Entities::Entity::GetIDFunction(), Server::Entities::Entity::GetNameTagFunction(),
+            Server::Entities::Player::GetFindFunction(), Server::Worlds::World::GetFindEntityFunction()
         };
 
         if (!ServerVersion::IsSupported())
