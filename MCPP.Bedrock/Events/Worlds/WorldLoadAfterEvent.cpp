@@ -4,9 +4,8 @@
 #include "MCPP.Bedrock/Events/Worlds/WorldLoadAfterEvent.hpp"
 
 #include <cstdint>
-#include <cstdio>
-#include <tuple>
 
+#include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
 
@@ -20,8 +19,7 @@ namespace MCPP::Bedrock::Events::Worlds
         {
             const std::uintptr_t result = original(scripts, server);
 
-            std::ignore = std::fputs("The world is loaded.\n", stdout);
-            std::ignore = std::fflush(stdout);
+            API::Logging::Logger::Info("The world is loaded.");
 
             return result;
         }

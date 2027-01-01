@@ -4,13 +4,12 @@
 #include "MCPP.Bedrock/Events/Players/PlayerLeaveAfterEvent.hpp"
 
 #include <bit>
-#include <cinttypes>
 #include <cstdint>
-#include <cstdio>
+#include <format>
 #include <string>
-#include <tuple>
 
 #include "MCPP.API/Bridge/Handle.hpp"
+#include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
@@ -29,10 +28,9 @@ namespace MCPP::Bedrock::Events::Players
 
             const std::uintptr_t result = original(network, player, isSilent);
 
-            std::ignore = std::printf(
-                "%s left with the ID %" PRId64 ".\n", playerName.c_str(), std::bit_cast<std::int64_t>(playerID.value)
+            API::Logging::Logger::Info(
+                std::format("{} left with the ID {}.", playerName, std::bit_cast<std::int64_t>(playerID.value))
             );
-            std::ignore = std::fflush(stdout);
 
             return result;
         }

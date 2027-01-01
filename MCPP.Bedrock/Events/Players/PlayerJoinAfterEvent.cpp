@@ -4,13 +4,10 @@
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
 
 #include <bit>
-#include <cinttypes>
 #include <cstdint>
-#include <cstdio>
-#include <string_view>
-#include <tuple>
+#include <format>
 
-#include "MCPP.API/Bridge/Handle.hpp"
+#include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
@@ -26,14 +23,12 @@ namespace MCPP::Bedrock::Events::Players
             const std::uintptr_t result = original(network, player, networkID);
 
             const Server::Entities::Player joined{player};
-            const API::Bridge::Handle playerID = joined.GetID();
-            const std::string_view playerName = joined.GetName();
 
-            std::ignore = std::printf(
-                "%.*s joined with the ID %" PRId64 ".\n", static_cast<int>(playerName.size()), playerName.data(),
-                std::bit_cast<std::int64_t>(playerID.value)
+            API::Logging::Logger::Info(
+                std::format(
+                    "{} joined with the ID {}.", joined.GetName(), std::bit_cast<std::int64_t>(joined.GetID().value)
+                )
             );
-            std::ignore = std::fflush(stdout);
 
             return result;
         }

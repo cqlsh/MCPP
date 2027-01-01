@@ -4,9 +4,11 @@
 #include "MCPP.Bedrock/Bootstrap/Startup.hpp"
 
 #include <array>
-#include <cstdio>
-#include <tuple>
+#include <format>
 
+#include "MCPP.API/Bridge/Connection.hpp"
+#include "MCPP.API/Logging/Logger.hpp"
+#include "MCPP.Bedrock/Bridge/Logging/ConsoleLogger.hpp"
 #include "MCPP.Bedrock/Events/Blocks/PlayerBreakBlockAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/ChatSendAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerJoinAfterEvent.hpp"
@@ -21,7 +23,10 @@ namespace MCPP::Bedrock::Bootstrap
 {
     void Startup::Run()
     {
+        using API::Logging::Logger;
         using Server::Versions::ServerVersion;
+
+        API::Bridge::Connection::server = {.logger = Bridge::Logging::ConsoleLogger::GetCalls()};
 
         const std::array hooks{
             Events::Worlds::WorldLoadAfterEvent::GetHook(), Events::Worlds::ShutdownEvent::GetHook(),
@@ -34,17 +39,15 @@ namespace MCPP::Bedrock::Bootstrap
 
         if (!ServerVersion::IsSupported())
         {
-            std::ignore = std::printf("MC++ is off, it only supports server version %s.\n", ServerVersion::Supported);
+            Logger::Severe(std::format("MC++ is off, it only supports server version {}.", ServerVersion::Supported));
         }
         else if (!Server::Hooks::HookInstaller::Install(hooks, functions))
         {
-            std::ignore = std::fputs("MC++ is off, it could not connect to the server.\n", stdout);
+            Logger::Severe("MC++ is off, it could not connect to the server.");
         }
         else
         {
-            std::ignore = std::fputs("MC++ is loaded.\n", stdout);
+            Logger::Info("MC++ is loaded.");
         }
-
-        std::ignore = std::fflush(stdout);
     }
 }

@@ -5,14 +5,11 @@
 
 #include <array>
 #include <bit>
-#include <cinttypes>
 #include <cstdint>
-#include <cstdio>
+#include <format>
 #include <optional>
-#include <string_view>
-#include <tuple>
 
-#include "MCPP.API/Bridge/Handle.hpp"
+#include "MCPP.API/Logging/Logger.hpp"
 #include "MCPP.Bedrock/Server/Blocks/Block.hpp"
 #include "MCPP.Bedrock/Server/Entities/Player.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
@@ -44,20 +41,17 @@ namespace MCPP::Bedrock::Events::Blocks
 
             if (player.has_value())
             {
-                const API::Bridge::Handle playerID = player->GetID();
-                const std::string_view playerName = player->GetName();
                 const Block block{*std::bit_cast<const std::uintptr_t*>(message + ServerLayout::BrokenBlockOffset)};
-                const std::string_view typeID = block.GetTypeID();
                 const auto [x, y, z] = *std::bit_cast<const std::array<std::int32_t, 3>*>(
                     message + ServerLayout::BrokenBlockLocationOffset
                 );
 
-                std::ignore = std::printf(
-                    "%.*s with the ID %" PRId64 " broke %.*s at %" PRId32 " %" PRId32 " %" PRId32 ".\n",
-                    static_cast<int>(playerName.size()), playerName.data(), std::bit_cast<std::int64_t>(playerID.value),
-                    static_cast<int>(typeID.size()), typeID.data(), x, y, z
+                API::Logging::Logger::Info(
+                    std::format(
+                        "{} with the ID {} broke {} at {} {} {}.", player->GetName(),
+                        std::bit_cast<std::int64_t>(player->GetID().value), block.GetTypeID(), x, y, z
+                    )
                 );
-                std::ignore = std::fflush(stdout);
             }
 
             return result;
