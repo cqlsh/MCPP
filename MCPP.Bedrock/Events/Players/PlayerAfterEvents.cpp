@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "MCPP.Bedrock/Events/Blocks/PlayerBreakBlockAfterEvent.hpp"
+#include "MCPP.Bedrock/Events/Players/PlayerDimensionChangeAfterEvent.hpp"
 #include "MCPP.Bedrock/Events/Players/PlayerSpawnAfterEvent.hpp"
 #include "MCPP.Bedrock/Server/Hooks/Hook.hpp"
 #include "MCPP.Bedrock/Server/Versions/ServerLayout.hpp"
@@ -19,7 +20,8 @@ namespace MCPP::Bedrock::Events::Players
         {
             BreakBlock = 6,
             InitialSpawn = 16,
-            Respawn = 24
+            Respawn = 24,
+            DimensionChange = 30
         };
 
         std::uintptr_t (*original)(std::uintptr_t, std::uintptr_t, std::uintptr_t) = nullptr;
@@ -41,6 +43,9 @@ namespace MCPP::Bedrock::Events::Players
                 break;
             case EventKind::Respawn:
                 PlayerSpawnAfterEvent::Report(message, false);
+                break;
+            case EventKind::DimensionChange:
+                PlayerDimensionChangeAfterEvent::Report(message);
                 break;
             default:
                 break;

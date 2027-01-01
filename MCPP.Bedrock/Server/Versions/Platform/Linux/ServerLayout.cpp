@@ -47,12 +47,22 @@ namespace MCPP::Bedrock::Server::Versions
     };
 
     const std::size_t ServerLayout::PlayerNameOffset = 0xB40;
+    const std::size_t ServerLayout::PlayerWorldOffset = 0x1F0;
+    const std::size_t ServerLayout::PlayerLocationOffset = 0x230;
     const std::size_t ServerLayout::PlayerEventKindOffset = 0x98;
     const std::size_t ServerLayout::ChatSenderOffset = 0x38;
     const std::size_t ServerLayout::PlayerAfterEventKindOffset = 0x178;
     const std::size_t ServerLayout::BrokenBlockLocationOffset = 0x18;
     const std::size_t ServerLayout::BrokenBlockOffset = 0x28;
+    const std::size_t ServerLayout::FromDimensionOffset = 0x18;
+    const std::size_t ServerLayout::FromLocationOffset = 0x1C;
+    const std::size_t ServerLayout::ToDimensionOffset = 0x28;
     const std::size_t ServerLayout::BlockTypeOffset = 0x68;
     const std::size_t ServerLayout::BlockTypeIDOffset = 0xD8;
     const std::size_t ServerLayout::RegistryEntitiesOffset = 0x28;
+    const std::size_t ServerLayout::WorldDimensionsOffset = 0x2F0;
+    const std::size_t ServerLayout::DimensionManagerOffset = 0x18;
+    const std::size_t ServerLayout::DimensionStorageOffset = 0x10;
+    const std::size_t ServerLayout::DimensionMapOffset = 0x18;
+    const std::size_t ServerLayout::DimensionIDOffset = 0x158;
 }

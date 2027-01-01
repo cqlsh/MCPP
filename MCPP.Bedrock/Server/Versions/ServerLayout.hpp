@@ -23,13 +23,23 @@ namespace MCPP::Bedrock::Server::Versions
         static const Scanning::Pattern PlayerIDFunction;
         static const Scanning::Pattern FindPlayerFunction;
         static const std::size_t PlayerNameOffset;
+        static const std::size_t PlayerWorldOffset;
+        static const std::size_t PlayerLocationOffset;
         static const std::size_t PlayerEventKindOffset;
         static const std::size_t ChatSenderOffset;
         static const std::size_t PlayerAfterEventKindOffset;
         static const std::size_t BrokenBlockLocationOffset;
         static const std::size_t BrokenBlockOffset;
+        static const std::size_t FromDimensionOffset;
+        static const std::size_t FromLocationOffset;
+        static const std::size_t ToDimensionOffset;
         static const std::size_t BlockTypeOffset;
         static const std::size_t BlockTypeIDOffset;
         static const std::size_t RegistryEntitiesOffset;
+        static const std::size_t WorldDimensionsOffset;
+        static const std::size_t DimensionManagerOffset;
+        static const std::size_t DimensionStorageOffset;
+        static const std::size_t DimensionMapOffset;
+        static const std::size_t DimensionIDOffset;
     };
 }
